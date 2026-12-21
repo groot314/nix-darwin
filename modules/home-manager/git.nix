@@ -6,16 +6,23 @@
       user = {
         name = "groot314";
         email = "1497989+groot314@users.noreply.github.com";
-        # signingkey = "~/.ssh/id_ed25519.pub";
       };
 
       init.defaultBranch = "main";
       pull.rebase = true;
-
-      # Uncomment to enable commit signing:
-      # commit.gpgsign = true;
-      # gpg.format = "ssh";  # or "openpgp" for GPG
     };
+
+    includes = [
+      {
+        condition = "gitdir:~/Files/gitlabBunker/";
+        contents = {
+          commit.gpgSign = true;
+          gpg.format = "ssh";
+          gpg.ssh.program = "${pkgs.openssh}/bin/ssh-keygen";
+          user.signingKey = "~/.ssh/id_ed25519_sk_git_yk1";
+        };
+      }
+    ];
 
     ignores = [
       ".DS_Store"

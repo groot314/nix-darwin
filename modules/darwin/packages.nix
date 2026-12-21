@@ -8,5 +8,7 @@
     gh
     direnv
     rustup
+    openssh
+    yubikey-manager
   ];
 }
