@@ -2,13 +2,14 @@
 # /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 { pkgs, ... }: {
   homebrew = {
-    brewPrefix = "/opt/homebrew/bin";
+    prefix = "/opt/homebrew";
     enable = true;
-    caskArgs.no_quarantine = true;
     global = {
       brewfile = true;
     };
     casks = [
+      "docker-desktop"
+      "yubico-authenticator"
     ];
     taps = [
     ];
@@ -26,4 +27,3 @@
     '';
   };
 }
-

@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, lib, unstablePkgs, ... }: {
   # here go the darwin preferences and config items
   programs.zsh.enable = true;
   users.users.groot.home = "/Users/groot";
@@ -6,6 +6,13 @@
 
   # Platform configuration
   nixpkgs.hostPlatform = "aarch64-darwin";
+  nixpkgs.config.allowUnfree = true;
+
+  nixpkgs.overlays = [
+    (final: prev: {
+      opencode = unstablePkgs.opencode;
+    })
+  ];
 
   imports = [
     ./packages.nix

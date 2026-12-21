@@ -10,6 +10,8 @@
 
       init.defaultBranch = "main";
       pull.rebase = true;
+      # Reset the inherited macOS helper before using glab for GitLab.com.
+      credential."https://gitlab.com".helper = [ "" "!${pkgs.glab}/bin/glab auth git-credential" ];
     };
 
     includes = [

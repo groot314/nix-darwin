@@ -4,6 +4,12 @@
     ./git.nix
   ];
 
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    includes = [ "config.local" ];
+  };
+
   home = {
     username = "groot";
     homeDirectory = "/Users/groot";
@@ -12,4 +18,3 @@
     file.".p10k.zsh".source = ./config/p10k.zsh;
   };
 }
-
